@@ -6,4 +6,4 @@ tasks:
       ssh-keyscan -t ed25519 git.sr.ht github.com >> ~/.ssh/known_hosts 2>/dev/null
       git clone --bare git@git.sr.ht:~nicoandmee/lenovobrute ~/lenovobrute-mirror
       cd ~/lenovobrute-mirror
-      git push --mirror git@github.com:lulzpid/USPSValidator.git
+      git push --mirror git@github.com:lulzpid/lenovobrute.git
