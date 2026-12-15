@@ -1,0 +1,3 @@
+# One serial per line. Blank lines and # comments are ignored.
+PW08C4AW
+PW47223Z
