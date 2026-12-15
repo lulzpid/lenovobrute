@@ -13,7 +13,7 @@ export interface Identity {
 // Supply the email verification code when the form asks for it.
 export type CodeProvider = () => Promise<string>;
 
-// Register one Lenovo account. The human solves the reCAPTCHA in the VNC view,
+// Register one Lenovo account. The human solves the reCAPTCHA in the browser,
 // and the code provider supplies the email code. This flow does not loop.
 export async function signUp(page: Page, id: Identity, getCode: CodeProvider): Promise<void> {
   await page.goto(LOOKUP_URL, { waitUntil: "domcontentloaded" });

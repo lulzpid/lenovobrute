@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from "node:fs";
-import { connectCluster, closeBrowser } from "../src/browser";
+import { connectBrowser, closeBrowser } from "../src/browser";
 import { checkSerial, readSerials } from "../src/check-serial";
 import { CaptchaError } from "../src/captcha";
 
@@ -14,8 +14,7 @@ if (!inFile) {
 const serials = readSerials(readFileSync(inFile, "utf8"));
 console.log(`${serials.length} serials from ${inFile}`);
 
-const { browser, context, vncUrl } = await connectCluster({ refId: "lenovobrute-check" });
-console.log("vnc:", vncUrl);
+const { browser, context } = await connectBrowser();
 const page = context.pages()[0] ?? (await context.newPage());
 
 const results = [];
@@ -28,7 +27,7 @@ try {
     await page.waitForTimeout(3000 + Math.random() * 3000);
   }
 } catch (e) {
-  if (e instanceof CaptchaError) console.error("Stopped: a captcha appeared. Solve it in the VNC view and rerun the rest.");
+  if (e instanceof CaptchaError) console.error("Stopped: a captcha appeared. Solve it in the browser and rerun the rest.");
   else throw e;
 } finally {
   writeFileSync(outFile, JSON.stringify(results, null, 2));

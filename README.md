@@ -3,8 +3,8 @@
 POC tool for Lenovo warranty bulk validation
 
 Two flows from the Lenovo PC support site, modeled in Playwright TypeScript.
-The browser runs on the Undetect cluster over CDP. The tool never starts a
-local browser for these flows.
+The browser is a Chromium instance exposing CDP on port 9222. The tool connects
+to it over CDP and never starts a local browser for these flows.
 
 ## Scope and limits
 
@@ -16,11 +16,11 @@ local browser for these flows.
 
 ```sh
 bun install
-export BROWSER_CDP_KEY=...   # the cluster key
 ```
 
-The cluster must run on `localhost:9222`. Check it with
-`curl -s http://localhost:9222/_info`.
+Start Chromium with remote debugging on the default port 9222:
+`chromium --remote-debugging-port=9222`. Check it with
+`curl -s http://localhost:9222/json/version`.
 
 ## Serial check
 
@@ -36,21 +36,20 @@ Each result has `serial`, `found`, and, when found, `product` and `url`.
 
 ## Sign-up
 
-Register one Lenovo account. You solve the reCAPTCHA in the VNC view, and you
+Register one Lenovo account. You solve the reCAPTCHA in the browser, and you
 enter the email code at the terminal prompt.
 
 ```sh
 EMAIL=you@example.com FIRST=Jane LAST=Doe PASSWORD='...' bun bin/signup.ts
 ```
 
-Open the VNC URL that the command prints. Solve the captcha there. Then type
-the code from your mailbox at the prompt.
+Solve the captcha there. Then type the code from your mailbox at the prompt.
 
 ## Layout
 
 | Path | Purpose |
 |---|---|
-| `src/browser.ts` | Connect to the cluster over CDP. |
+| `src/browser.ts` | Connect to Chromium over CDP on port 9222. |
 | `src/captcha.ts` | Detect a captcha, wait for a human, or fail. |
 | `src/check-serial.ts` | The serial-check flow. |
 | `src/sign-up.ts` | The sign-up flow. |

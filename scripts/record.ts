@@ -1,22 +1,16 @@
 import { chromium } from "playwright-core";
 import { mkdirSync } from "node:fs";
 
-const refId = process.argv[2] ?? "lenovobrute-rec";
+const name = process.argv[2] ?? "lenovobrute-rec";
 const startUrl = process.argv[3] ?? "about:blank";
 const stamp = new Date().toISOString().replace(/[:.]/g, "-");
 const dir = `${process.cwd()}/recordings`;
 mkdirSync(dir, { recursive: true });
-const outputFile = `${dir}/${refId}-${stamp}.ts`;
-const env = encodeURIComponent(JSON.stringify({ UD_AUTO_CLOSE: true }));
+const outputFile = `${dir}/${name}-${stamp}.ts`;
 
-const browser = await chromium.connectOverCDP(
-  `ws://localhost:9222/launch/${refId}?reconnect=true&key=${process.env.BROWSER_CDP_KEY}&env=${env}`,
-);
+const browser = await chromium.connectOverCDP("http://localhost:9222");
 const context = browser.contexts()[0];
 if (!context) throw new Error("no default context");
-const cdp = await browser.newBrowserCDPSession();
-const urls = (await cdp.send("Undetect.getBrowserURLs" as never, { useReferenceId: true } as never)) as Record<string, string>;
-console.log("vnc:", urls.vncUrl);
 
 // connectOverCDP's default context takes no recordHar option; this is the call recordHar makes
 const ctx = context as any;
@@ -25,7 +19,7 @@ let harSeq = 0;
 let harId: string | undefined;
 let harPath = "";
 const startHar = async () => {
-  harPath = `${dir}/${refId}-${stamp}-${String(++harSeq).padStart(2, "0")}.har`;
+  harPath = `${dir}/${name}-${stamp}-${String(++harSeq).padStart(2, "0")}.har`;
   harId = await har._recordIntoHAR(harPath, null, { updateContent: "embed", updateMode: "full" });
   console.log("har:", harPath);
 };

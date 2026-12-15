@@ -20,11 +20,11 @@ export async function failOnCaptcha(page: Page): Promise<void> {
   if (await hasCaptcha(page)) throw new CaptchaError();
 }
 
-// Wait for a human to solve the captcha in the VNC view.
+// Wait for a human to solve the captcha in the browser.
 // The reCAPTCHA sets the hidden g-recaptcha-response textarea when it is solved.
 export async function waitForHumanCaptcha(page: Page, timeoutMs = 300_000): Promise<void> {
   if (!(await hasCaptcha(page))) return;
-  console.log("Captcha present. Solve it in the VNC view.");
+  console.log("Captcha present. Solve it in the browser.");
   await page.waitForFunction(
     () => {
       const el = document.querySelector<HTMLTextAreaElement>('textarea[name="g-recaptcha-response"]');

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# usage: rec.sh start [ref-id] [url] | stop | checkpoint | status
+# usage: rec.sh start [name] [url] | stop | checkpoint | status
 set -euo pipefail
 cd "$(dirname "$0")/.."
 dir=recordings pid="$dir/recorder.pid" log="$dir/recorder.log"

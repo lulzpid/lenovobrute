@@ -1,5 +1,5 @@
 import { createInterface } from "node:readline/promises";
-import { connectCluster, closeBrowser } from "../src/browser";
+import { connectBrowser, closeBrowser } from "../src/browser";
 import { signUp, type Identity } from "../src/sign-up";
 
 // usage: EMAIL=.. FIRST=.. LAST=.. PASSWORD=.. bun bin/signup.ts
@@ -14,9 +14,8 @@ if (!id.email || !id.firstName || !id.lastName || !id.password) {
   process.exit(2);
 }
 
-const { browser, context, vncUrl } = await connectCluster({ refId: "lenovobrute-signup" });
-console.log("vnc:", vncUrl);
-console.log("Open the VNC view. Solve the captcha when it appears.");
+const { browser, context } = await connectBrowser();
+console.log("Solve the captcha in the browser when it appears.");
 const page = context.pages()[0] ?? (await context.newPage());
 
 // Read the email code from your terminal. Get it from the mailbox yourself.
